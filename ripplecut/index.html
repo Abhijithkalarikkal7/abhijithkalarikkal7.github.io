@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ripplecut — Video editor</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23191a1e' rx='7'/%3E%3Cpath d='M6 19l3-9m2 16 6-21m0 18 4-15m2 12 2-7' stroke='%23c0fa80' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="studio.css" />
+  </head>
+  <body>
+    <header>
+      <b class="brand"
+        ><span class="logo"><i></i><i></i><i></i><i></i></span>Ripplecut</b
+      >
+      <span class="divider"></span>
+      <input id="project" value="Untitled project" aria-label="Project title" maxlength="80" /><button
+        id="rename"
+        title="Rename project"
+        data-icon="pencil"
+      ></button>
+      <span class="grow"></span>
+      <span class="local"><i data-icon="shield-check"></i>Processed locally</span>
+      <button class="outline" data-open data-icon="plus">Import</button>
+      <button class="primary" id="export" data-icon="arrow-up-from-line">Export</button>
+    </header>
+    <main>
+      <nav>
+        <button data-tab="silence" data-icon="audio-lines" class="active">Silence</button>
+        <button data-tab="captions" data-icon="captions">Captions</button>
+        <button data-tab="style" data-icon="type">Style</button>
+        <div class="grow"></div>
+        <button id="keys" data-icon="keyboard" title="Keyboard shortcuts">Keys</button>
+      </nav>
+      <aside>
+        <section id="silence">
+          <h2>
+            Silence cutter<button id="reset" title="Reset settings" data-icon="rotate-ccw"></button>
+          </h2>
+          <p>Find and remove quiet gaps in your video.</p>
+          <label>Cutting mode</label>
+          <div class="segments">
+            <button>Gentle</button><button class="active">Balanced</button><button>Tight</button>
+          </div>
+          <div class="setting">
+            <label for="db">Silence threshold</label><output id="dbValue"></output>
+          </div>
+          <input type="range" id="db" min="-60" max="-10" value="-35" />
+          <div class="setting">
+            <label for="gap">Minimum silence</label><output id="gapValue"></output>
+          </div>
+          <input type="range" id="gap" min="0.1" max="2" step="0.05" value="0.5" />
+          <div class="setting">
+            <label for="pad">Padding per side</label><output id="padValue"></output>
+          </div>
+          <input type="range" id="pad" min="0" max="0.5" step="0.01" value="0.1" />
+          <button class="primary wide" id="analyze" data-icon="scan-line">Detect silence</button>
+          <div id="results" hidden>
+            <p id="stats"></p>
+            <button class="outline wide" id="apply"></button>
+            <div id="regions"></div>
+          </div>
+        </section>
+        <section id="captions" hidden>
+          <h2>
+            Captions<button id="importSubs" title="Import SRT or VTT" data-icon="file-up"></button>
+          </h2>
+          <label for="language">Spoken language</label
+          ><select id="language">
+            <option value="">Auto-detect</option>
+          </select>
+          <button class="primary wide" id="generate" data-icon="sparkles">Generate captions</button>
+          <p>
+            Whisper runs locally. First use downloads the multilingual model. Generation replaces the
+            current captions.
+          </p>
+          <div class="row">
+            <button class="outline" id="add" data-icon="plus">Add</button
+            ><button class="outline" id="srt">SRT</button><button class="outline" id="vtt">VTT</button>
+          </div>
+          <p id="cueInfo">Edit times in source seconds.</p>
+          <div id="cues"></div>
+        </section>
+        <section id="style" hidden>
+          <h2>Caption style</h2>
+          <label for="font">Font family</label>
+          <input id="font" list="fonts" value="Arial" autocomplete="off" /><datalist
+            id="fonts"
+          ></datalist>
+          <button class="outline wide" data-icon="monitor" id="system">Load system fonts</button>
+          <div class="setting"><label for="size">Size</label><output id="sizeValue"></output></div>
+          <input type="range" id="size" value="6" min="2" max="14" step=".5" />
+          <div class="setting">
+            <label for="color">Text color</label><input type="color" id="color" value="#ffffff" />
+          </div>
+          <div class="setting">
+            <label for="bold">Bold</label><input type="checkbox" id="bold" checked />
+          </div>
+          <div class="setting">
+            <label for="back">Background</label><input type="checkbox" id="back" checked />
+          </div>
+          <label for="position">Position</label
+          ><select id="position">
+            <option>Bottom</option>
+            <option>Middle</option>
+            <option>Top</option>
+          </select>
+          <canvas id="sample" width="640" height="300"></canvas>
+        </section>
+      </aside>
+      <article>
+        <div class="bar">
+          <span>Preview</span>
+          <div class="grow"></div>
+          <span id="details"></span
+          ><select id="zoom" aria-label="Preview scale">
+            <option value="1">Fit</option>
+            <option value=".5">50%</option>
+            <option value="1.5">150%</option>
+            <option value="2">200%</option></select
+          ><button title="Fullscreen" id="full" data-icon="maximize"></button>
+        </div>
+        <div id="stage">
+          <div id="frame">
+            <canvas id="art" width="1600" height="900"></canvas>
+            <div id="intro">
+              <h1>Start with a video</h1>
+              <p>Drop a video here or choose a file</p>
+              <div class="row">
+                <button class="primary" data-open data-icon="upload">Import video</button>
+                <button id="demo" data-icon="circle-play">Try demo</button>
+              </div>
+            </div>
+            <video playsinline preload="metadata"></video><canvas id="overlay"></canvas>
+          </div>
+        </div>
+        <div class="transport">
+          <div>
+            <span id="now">00:00.00</span>
+            <span class="muted"> / &nbsp;<span id="total">00:00.00</span></span>
+          </div>
+          <div class="row">
+            <button data-icon="skip-back" id="start" title="Start"></button
+            ><button class="play" data-icon="play" id="play" title="Play or pause (Space)"></button
+            ><button data-icon="skip-forward" id="end" title="End"></button>
+          </div>
+          <div class="row">
+            <select id="speed" aria-label="Playback speed">
+              <option>0.5x</option>
+              <option>0.75x</option>
+              <option selected>1x</option>
+              <option>1.25x</option>
+              <option>1.5x</option>
+              <option>2x</option></select
+            ><button id="mute" title="Mute preview" data-icon="volume-2"></button>
+          </div>
+        </div>
+      </article>
+    </main>
+    <footer>
+      <div class="bar">
+        <button data-icon="undo-2" title="Undo" id="undo" disabled></button
+        ><button data-icon="redo-2" title="Redo" id="redo" disabled></button>
+        <span class="divider"></span>
+        <button id="split" data-icon="scissors" title="Split at playhead (S)">Split</button>
+        <button id="remove" data-icon="trash-2" title="Delete selected segment" disabled></button>
+        <div class="grow"></div>
+        <button id="less" data-icon="minus" title="Zoom out"></button>
+        <input type="range" min="1" max="30" value="1" id="scale" aria-label="Timeline zoom" />
+        <button id="more" data-icon="plus" title="Zoom in"></button>
+        <button id="fit" data-icon="scan" title="Fit timeline"></button>
+      </div>
+      <div class="tracks">
+        <div class="names">
+          <span></span><span><i data-icon="film"></i>Video</span
+          ><span><i data-icon="captions"></i>Captions</span>
+        </div>
+        <div id="scroll">
+          <div id="timeline">
+            <canvas id="ticks"></canvas>
+            <div id="clips"><button class="empty" data-open data-icon="plus">Add video</button></div>
+            <div id="subtrack"></div>
+            <div id="head"></div>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <input type="file" hidden id="file" accept="video/*,.mkv,.mov,.m4v" />
+    <input type="file" hidden id="subs" accept=".srt,.vtt" />
+    <dialog id="settings">
+      <h2>Export video<button data-close data-icon="x" title="Close"></button></h2>
+      <label for="resolution">Resolution</label
+      ><select id="resolution">
+        <option value="0">Source (up to 4K)</option>
+        <option value="2160">4K · 2160p</option>
+        <option value="1440">1440p</option>
+        <option value="1080">1080p</option>
+        <option value="720">720p</option>
+      </select>
+      <label for="format">Format</label
+      ><select id="format">
+        <option>MP4</option>
+        <option>WebM</option>
+      </select>
+      <label for="fps">Frame rate</label
+      ><select id="fps">
+        <option>24</option>
+        <option>25</option>
+        <option selected>30</option>
+        <option>50</option>
+        <option>60</option>
+      </select>
+      <div class="setting">
+        <label for="burn">Burn in captions</label><input id="burn" type="checkbox" checked />
+      </div>
+      <p id="summary"></p>
+      <button class="primary wide" id="render" data-icon="download">Save video</button>
+    </dialog>
+    <dialog id="help">
+      <h2>Keyboard shortcuts<button data-close data-icon="x" title="Close"></button></h2>
+      <p>
+        Space　 Play / pause<br />← / →　 Seek 5 seconds<br />S　 Split at playhead<br />Delete　 Remove
+        selected clip<br />Ctrl Z / Ctrl Y　 Undo / redo edits<br />Esc　 Close dialog or exit fullscreen
+      </p>
+    </dialog>
+    <dialog id="busy">
+      <h2 id="task"></h2>
+      <progress max="1"></progress>
+      <p id="status"></p>
+      <button id="cancel" class="outline">Cancel</button>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <script src="icons.js"></script>
+    <script src="landscape.js"></script>
+    <script src="editor.js"></script>
+    <script src="captions.js"></script>
+    <script src="media.js"></script>
+  </body>
+</html>
