@@ -1,0 +1,47 @@
+name: Sync portfolio videos
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/sync.py', '.github/workflows/videos.yml']
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: drive-import
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare encoder
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y ffmpeg
+          fi
+      - name: Import public videos
+        id: sync
+        run: python3 .github/sync.py
+      - name: Publish completed imports
+        if: success() || failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add index.html media
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Import new portfolio videos from Drive"
+            git push origin HEAD:main
+          fi
+          if [[ "$(git log -1 --format=%s)" == "Import new portfolio videos from Drive" ]]; then
+            built=$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq '.commit + ":" + .status')
+            if [[ "$built" != "$(git rev-parse HEAD):built" && "$built" != *:building ]]; then
+              gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+            fi
+          fi
