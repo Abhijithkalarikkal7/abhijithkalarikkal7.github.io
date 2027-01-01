@@ -24,22 +24,21 @@ jobs:
             sudo apt-get update -qq
             sudo apt-get install -y ffmpeg
           fi
-      - name: Import public videos
+      - name: Reconcile public videos
         id: sync
         run: python3 .github/sync.py
       - name: Publish completed imports
-        if: success() || failure()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add index.html media
+          git add index.html media .github/projects.json
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "Import new portfolio videos from Drive"
+            git commit -m "Sync portfolio with Drive"
             git push origin HEAD:main
           fi
-          if [[ "$(git log -1 --format=%s)" == "Import new portfolio videos from Drive" ]]; then
+          if [[ "$(git log -1 --format=%s)" == "Sync portfolio with Drive" ]]; then
             built=$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq '.commit + ":" + .status')
             if [[ "$built" != "$(git rev-parse HEAD):built" && "$built" != *:building ]]; then
               gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

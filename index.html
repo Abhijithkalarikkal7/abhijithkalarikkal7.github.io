@@ -126,6 +126,7 @@ footer,.contact .note{font-weight:500}
 .galleryPages button:hover{color:var(--red)}
 @media(max-width:760px){.galleryPages{position:absolute;bottom:-45px;left:0;right:0;font-size:13px}#work:has(.galleryPages:not([hidden])){margin-bottom:72px}}
 .collage{position:absolute;inset:0}
+.collage .card[hidden]{display:none}
 .collage .card{position:absolute;translate:-50% -50%;display:block;animation:drifter var(--duration) ease-in-out var(--delay) infinite alternate;animation-play-state:paused}
 body:has(.toolsArt.moving):not(:has(dialog[open])) .collage:not(:has(.card:hover)):not(:focus-within) .card{animation-play-state:running}
 .collage .frame{aspect-ratio:var(--ratio);border:0;border-radius:1.35cqw;box-shadow:0 8px 24px #10081b26}
@@ -293,35 +294,49 @@ body:has(.toolsArt.moving) .hero h1 em{animation:nameRipple 5.6s ease-in-out inf
  <button type="button" aria-label="Previous videos">←</button>
  <span aria-live="polite"></span>
  <button type="button" aria-label="Next videos">→</button>
-</div></div><div class="collage"><a class="card" href="https://drive.google.com/file/d/1aXKZuWLVe5mL8EhtuBhhGUMQc5dXP6HW/view" target="_blank" rel="noopener"
- data-name="Route DA" data-kind="Motion graphics" data-video="media/clip-5.mp4"
- aria-haspopup="dialog" aria-label="Preview Route DA — Motion graphics" style="left:22%;top:23%;width:20%;--ratio:1.26;--duration:7.65s;--delay:-3s">
- <span class="frame"><img loading="lazy" alt="" src="media/cover-5.jpg"><span class="caption">Route DA ↗</span></span></a>
-<a class="card" href="https://drive.google.com/file/d/1MeQOn0v259-rD4SRMiLYjfE6LXIRAGgV/view" target="_blank" rel="noopener"
- data-name="Brandshaft" data-kind="Reel 1" data-video="media/clip-0.mp4"
- aria-haspopup="dialog" aria-label="Preview Brandshaft — Reel 1" style="left:53%;top:12%;width:17%;--ratio:1.8;--duration:8.3s;--delay:-6s">
- <span class="frame"><img loading="lazy" alt="" src="media/cover-0.jpg"><span class="caption">Brandshaft ↗</span></span></a>
-<a class="card" href="https://drive.google.com/file/d/1t9O6-ksnCKBkzAPcUA8BdvVuGWaJqUoX/view" target="_blank" rel="noopener"
- data-name="M’palath" data-kind="Naveena &amp; Maneena" data-video="media/clip-3.mp4"
- aria-haspopup="dialog" aria-label="Preview M’palath — Naveena &amp; Maneena" style="left:80%;top:29%;width:19%;--ratio:0.785;--duration:8.95s;--delay:-9s">
- <span class="frame"><img loading="lazy" alt="" src="media/cover-3.jpg"><span class="caption">Naveena &amp; Maneena ↗</span></span></a>
-<a class="card" href="https://drive.google.com/file/d/1akaejXbcXDneN_B08G8UmfYHBQXKkuMR/view" target="_blank" rel="noopener"
- data-name="CubeFive Media" data-kind="Video edit" data-video="media/clip-1.mp4"
- aria-haspopup="dialog" aria-label="Preview CubeFive Media — Video edit" style="left:12%;top:58%;width:17%;--ratio:0.86;--duration:9.6s;--delay:-12s">
- <span class="frame"><img loading="lazy" alt="" src="media/cover-1.jpg"><span class="caption">CubeFive Media ↗</span></span></a>
-<a class="card" href="https://drive.google.com/file/d/1IktcPn3UYSWBgx8RrJVxxtmAelAvzlSC/view" target="_blank" rel="noopener"
- data-name="M’palath" data-kind="Shinu" data-video="media/clip-4.mp4"
- aria-haspopup="dialog" aria-label="Preview M’palath — Shinu" style="left:34%;top:80%;width:19%;--ratio:1.45;--duration:10.25s;--delay:-15s">
- <span class="frame"><img loading="lazy" alt="" src="media/cover-4.jpg"><span class="caption">Shinu ↗</span></span></a>
-<a class="card" href="https://drive.google.com/file/d/1-0eB41EeJn_hxLz4bfK_G6r0w7f8vNeC/view" target="_blank" rel="noopener"
- data-name="Data Ashitha" data-kind="Batch presentation" data-video="media/clip-2.mp4"
- aria-haspopup="dialog" aria-label="Preview Data Ashitha — Batch presentation" style="left:66%;top:81%;width:17%;--ratio:0.9;--duration:10.9s;--delay:-18s">
- <span class="frame"><img loading="lazy" alt="" src="media/cover-2.jpg"><span class="caption">Data Ashitha ↗</span></span></a>
-<a class="card" href="https://drive.google.com/file/d/1-dau1VcjvhvvkPpvwLoB1tkEd7tiz4B2/view" target="_blank" rel="noopener"
- data-name="Hrithik Roshan" data-kind="Quote edit" data-video="media/clip-6.mp4"
- aria-haspopup="dialog" aria-label="Preview Hrithik Roshan — Quote edit" style="left:90%;top:65%;width:14%;--ratio:0.815;--duration:11.55s;--delay:-21s">
- <span class="frame"><img loading="lazy" alt="" src="media/cover-6.jpg"><span class="caption">Hrithik Roshan ↗</span></span></a></div></section>
+</div></div><div class="collage"><a class="card" target="_blank" rel="noopener" aria-haspopup="dialog" style="left:22%;top:23%;width:20%;--ratio:1.26;--duration:7.65s;--delay:-3s">
+ <span class="frame"><img loading="lazy" alt=""><span class="caption"></span></span></a>
+<a class="card" target="_blank" rel="noopener" aria-haspopup="dialog" style="left:53%;top:12%;width:17%;--ratio:1.8;--duration:8.3s;--delay:-6s">
+ <span class="frame"><img loading="lazy" alt=""><span class="caption"></span></span></a>
+<a class="card" target="_blank" rel="noopener" aria-haspopup="dialog" style="left:80%;top:29%;width:19%;--ratio:0.785;--duration:8.95s;--delay:-9s">
+ <span class="frame"><img loading="lazy" alt=""><span class="caption"></span></span></a>
+<a class="card" target="_blank" rel="noopener" aria-haspopup="dialog" style="left:12%;top:58%;width:17%;--ratio:0.86;--duration:9.6s;--delay:-12s">
+ <span class="frame"><img loading="lazy" alt=""><span class="caption"></span></span></a>
+<a class="card" target="_blank" rel="noopener" aria-haspopup="dialog" style="left:34%;top:80%;width:19%;--ratio:1.45;--duration:10.25s;--delay:-15s">
+ <span class="frame"><img loading="lazy" alt=""><span class="caption"></span></span></a>
+<a class="card" target="_blank" rel="noopener" aria-haspopup="dialog" style="left:66%;top:81%;width:17%;--ratio:0.9;--duration:10.9s;--delay:-18s">
+ <span class="frame"><img loading="lazy" alt=""><span class="caption"></span></span></a>
+<a class="card" target="_blank" rel="noopener" aria-haspopup="dialog" style="left:90%;top:65%;width:14%;--ratio:0.815;--duration:11.55s;--delay:-21s">
+ <span class="frame"><img loading="lazy" alt=""><span class="caption"></span></span></a></div></section>
 <template id="uploads">
+<a href="https://drive.google.com/file/d/1aXKZuWLVe5mL8EhtuBhhGUMQc5dXP6HW/view" data-name="Route DA" data-kind="Motion graphics"
+ data-video="media/clip-5.mp4" aria-label="Preview Route DA â€” Motion graphics">
+ <img alt="" src="media/cover-5.jpg"><span class="caption">Route DA â†—</span>
+</a>
+<a href="https://drive.google.com/file/d/1MeQOn0v259-rD4SRMiLYjfE6LXIRAGgV/view" data-name="Brandshaft" data-kind="Reel 1"
+ data-video="media/clip-0.mp4" aria-label="Preview Brandshaft â€” Reel 1">
+ <img alt="" src="media/cover-0.jpg"><span class="caption">Brandshaft â†—</span>
+</a>
+<a href="https://drive.google.com/file/d/1t9O6-ksnCKBkzAPcUA8BdvVuGWaJqUoX/view" data-name="M’palath" data-kind="Naveena &amp; Maneena"
+ data-video="media/clip-3.mp4" aria-label="Preview M’palath â€” Naveena &amp; Maneena">
+ <img alt="" src="media/cover-3.jpg"><span class="caption">Naveena &amp; Maneena â†—</span>
+</a>
+<a href="https://drive.google.com/file/d/1akaejXbcXDneN_B08G8UmfYHBQXKkuMR/view" data-name="CubeFive Media" data-kind="Video edit"
+ data-video="media/clip-1.mp4" aria-label="Preview CubeFive Media â€” Video edit">
+ <img alt="" src="media/cover-1.jpg"><span class="caption">CubeFive Media â†—</span>
+</a>
+<a href="https://drive.google.com/file/d/1IktcPn3UYSWBgx8RrJVxxtmAelAvzlSC/view" data-name="M’palath" data-kind="Shinu"
+ data-video="media/clip-4.mp4" aria-label="Preview M’palath â€” Shinu">
+ <img alt="" src="media/cover-4.jpg"><span class="caption">Shinu â†—</span>
+</a>
+<a href="https://drive.google.com/file/d/1-0eB41EeJn_hxLz4bfK_G6r0w7f8vNeC/view" data-name="Data Ashitha" data-kind="Batch presentation"
+ data-video="media/clip-2.mp4" aria-label="Preview Data Ashitha â€” Batch presentation">
+ <img alt="" src="media/cover-2.jpg"><span class="caption">Data Ashitha â†—</span>
+</a>
+<a href="https://drive.google.com/file/d/1-dau1VcjvhvvkPpvwLoB1tkEd7tiz4B2/view" data-name="Hrithik Roshan" data-kind="Quote edit"
+ data-video="media/clip-6.mp4" aria-label="Preview Hrithik Roshan â€” Quote edit">
+ <img alt="" src="media/cover-6.jpg"><span class="caption">Hrithik Roshan â†—</span>
+</a>
 </template>
 <section class="offer" id="services">
   <h2>Services</h2>
@@ -458,8 +473,8 @@ preview.addEventListener('close', () => {
 })
 preview.onclick=e=>{if(e.target===preview)preview.close()}
 const frames = [...document.querySelectorAll('.collage .card')]
-const uploads = [...document.querySelector('#uploads').content.querySelectorAll('a')]
-const projects = [...uploads, ...frames.map(frame => frame.cloneNode(true))]
+const projects = [...document.querySelector('#uploads').content.querySelectorAll('a')]
+
 const pages = document.querySelector('.galleryPages')
 const pageCount = Math.ceil(projects.length / frames.length)
 let currentPage = 0
@@ -476,9 +491,11 @@ function showPage(number){
  stopHover()
  currentPage = (number + pageCount) % pageCount
  pages.querySelector('span').textContent = (currentPage + 1) + ' / ' + pageCount
- const start = Math.min(currentPage * frames.length, projects.length - frames.length)
+ const start = Math.max(0, Math.min(currentPage * frames.length, projects.length - frames.length))
  frames.forEach((frame, index) => {
   const project = projects[start + index]
+  frame.hidden = !project
+  if (!project) return
   for (const attr of ['href','data-name','data-kind','data-video','aria-label']){
    frame.setAttribute(attr,project.getAttribute(attr))
   }
@@ -486,8 +503,8 @@ function showPage(number){
   frame.querySelector('.caption').textContent = project.querySelector('.caption').textContent
  })
 }
-if (uploads.length){
- pages.hidden = false
+if (projects.length){
+ pages.hidden = pageCount < 2
  pages.firstElementChild.onclick = () => showPage(currentPage - 1)
  pages.lastElementChild.onclick = () => showPage(currentPage + 1)
  showPage(0)
